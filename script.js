@@ -468,3 +468,18 @@ if (rotatingWord) {
     }, 350);
   }, 2200);
 }
+/* ========================================
+   GOVEND - INTERACTIVE SNACK PRODUCTS
+======================================== */
+
+document.querySelectorAll(".snack-flip").forEach((product) => {
+
+  product.addEventListener("click", () => {
+
+    const isFlipped = product.classList.toggle("is-flipped");
+
+    product.setAttribute("aria-pressed", String(isFlipped));
+
+  });
+
+});
