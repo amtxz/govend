@@ -1321,8 +1321,18 @@ footer p {
 }
 
 .snack-flip:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 5px;
+  outline: 2px dashed #999999;
+  outline-offset: 8px;
+  border-radius: 14px;
+}
+
+.snack-flip.is-flipped:focus-visible {
+  outline-color: transparent;
+}
+
+.snack-flip.is-flipped:focus-visible .snack-back {
+  outline: 2px dashed #999999;
+  outline-offset: 3px;
 }
 
 /* FLOATING ANIMATION */
