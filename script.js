@@ -474,7 +474,14 @@ if (rotatingWord) {
 
 document.querySelectorAll(".snack-flip").forEach((product) => {
 
-  product.addEventListener("click", () => {
+  product.addEventListener("click", (event) => {
+
+    if (
+      product.classList.contains("is-flipped") &&
+      event.target.closest(".snack-nutrition")
+    ) {
+      return;
+    }
 
     const isFlipped = product.classList.toggle("is-flipped");
 
