@@ -1701,3 +1701,104 @@ footer p {
     transition: none;
   }
 }
+/* ========================================
+   GOVEND - REALISTIC WRAPPER FINISHES
+======================================== */
+
+/* CHOCOLATE BAR */
+
+.snack-bar .snack-back {
+  background: linear-gradient(
+    105deg,
+    #321307 0%,
+    #8c4829 12%,
+    #542713 35%,
+    #71391c 75%,
+    #321307 100%
+  );
+  border-radius: 6px;
+}
+
+/* CHIP BAG */
+
+.snack-chips .snack-back {
+  background: linear-gradient(
+    110deg,
+    #cf9000 0%,
+    #fff078 15%,
+    #ffce19 40%,
+    #ffe45c 80%,
+    #cf9000 100%
+  );
+  border-radius: 10px 10px 18px 18px;
+}
+
+/* CANDY BAG */
+
+.snack-candy .snack-back {
+  background: linear-gradient(
+    105deg,
+    #920018 0%,
+    #ff5c69 15%,
+    #d91426 45%,
+    #ef263a 80%,
+    #920018 100%
+  );
+  border-radius: 8px;
+}
+
+/* ENERGY DRINK */
+
+.snack-energy .snack-back {
+  background: linear-gradient(
+    90deg,
+    #727985 0%,
+    #dfe4ed 10%,
+    #1643aa 25%,
+    #4674df 55%,
+    #1643aa 80%,
+    #c7cbd2 94%,
+    #818794 100%
+  );
+  border-radius: 22px;
+}
+
+/* PACKAGING REFLECTIONS */
+
+.snack-back {
+  box-shadow:
+    inset 5px 0 12px rgba(255, 255, 255, 0.18),
+    inset -6px 0 12px rgba(0, 0, 0, 0.18),
+    0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* SEALED WRAPPER EDGES */
+
+.snack-back::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  right: 5px;
+  height: 7px;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.25) 0px,
+    rgba(255, 255, 255, 0.25) 1px,
+    rgba(0, 0, 0, 0.15) 2px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+/* METALLIC CAN EDGE */
+
+.snack-energy .snack-back::before {
+  background: linear-gradient(
+    180deg,
+    #747b84,
+    #f5f5f5,
+    #9198a4
+  );
+  border-radius: 50%;
+}
