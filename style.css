@@ -1913,3 +1913,28 @@ footer p {
   );
   border-radius: 50%;
 }
+/* GOVEND - RESPONSIVE CAPTION CONTRAST */
+
+@media (max-width: 1000px) {
+
+  .snack-bar .snack-caption h3,
+  .snack-chips .snack-caption h3 {
+    color: #ffffff;
+  }
+
+  .snack-bar .snack-caption p,
+  .snack-chips .snack-caption p {
+    color: #E8EDF2;
+  }
+
+  .snack-candy .snack-caption h3,
+  .snack-energy .snack-caption h3 {
+    color: #111111;
+  }
+
+  .snack-candy .snack-caption p,
+  .snack-energy .snack-caption p {
+    color: #444444;
+  }
+
+}
