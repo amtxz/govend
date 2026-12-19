@@ -1394,8 +1394,39 @@ footer p {
   transform: rotateY(180deg);
   background: var(--wrapper-color);
   border-radius: 14px;
-  padding: 14px;
+  padding: 14px 14px 38px;
   overflow: hidden;
+}
+
+.snack-back::after {
+  content: "SCROLL TO EXPLORE ↓";
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.snack-chips .snack-back::after {
+  color: #111111;
+}
+
+@media (max-width: 700px) {
+  .snack-facts-section .snack-back {
+    padding: 6px 6px 30px;
+  }
+
+  .snack-back::after {
+    bottom: 9px;
+    font-size: 0.55rem;
+    letter-spacing: 0.03em;
+  }
 }
 
 /* NUTRITION FACTS LABEL */
