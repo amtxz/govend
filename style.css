@@ -3060,3 +3060,298 @@ span:last-child {
   }
 
 }
+/* ========================================
+   GOVEND - MACHINE INFORMATION POPUP
+======================================== */
+
+.machine-modal .machine-modal-panel {
+  width: min(1050px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 45px;
+  background: #f3f2ed;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+/* MACHINE HEADINGS */
+
+.govend-machine-details {
+  color: #111111;
+  text-align: left;
+}
+
+.machine-detail-eyebrow {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #777777;
+  margin-bottom: 15px;
+}
+
+.machine-detail-title {
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.machine-detail-subtitle {
+  color: #348817;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 35px;
+}
+
+/* PRODUCT SHOWCASE GRID */
+
+.machine-detail-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+/* MACHINE VISUAL */
+
+.machine-detail-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  isolation: isolate;
+}
+
+.machine-detail-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(57, 230, 0, 0.23),
+    rgba(57, 230, 0, 0.06) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.machine-detail-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: contain;
+  z-index: 2;
+  animation: govendMachineDetailFloat
+    4.5s ease-in-out infinite;
+}
+
+@keyframes govendMachineDetailFloat {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+}
+
+/* FLOATING SHADOW */
+
+.machine-detail-shadow {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 55%;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: govendMachineDetailShadow
+    4.5s ease-in-out infinite;
+}
+
+@keyframes govendMachineDetailShadow {
+
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.4;
+  }
+
+}
+
+/* MACHINE SPECIFICATIONS */
+
+.machine-detail-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555555;
+  margin-bottom: 24px;
+}
+
+.machine-detail-spec {
+  padding: 17px 0;
+  border-top: 1px solid #cecece;
+}
+
+.machine-detail-spec span {
+  display: block;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #348817;
+  margin-bottom: 8px;
+}
+
+.machine-detail-spec p {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #111111;
+  margin: 0;
+}
+
+/* HOW DOES IT WORK */
+
+.machine-detail-operation {
+  margin-top: 35px;
+  padding: 30px;
+  background: #111111;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.machine-detail-operation
+.machine-detail-eyebrow {
+  color: #39e600;
+  margin-bottom: 12px;
+}
+
+.machine-detail-operation h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.machine-detail-operation > p:last-child {
+  color: #cccccc;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* GET GOVEND CTA */
+
+.machine-detail-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #cecece;
+}
+
+.machine-detail-cta h3 {
+  font-size: 23px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.machine-detail-cta p {
+  color: #666666;
+  font-size: 14px;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 700px) {
+
+  .machine-modal .machine-modal-panel {
+    width: 94vw;
+    max-height: 90dvh;
+    padding: 35px 22px 25px;
+    border-radius: 16px;
+  }
+
+  .machine-detail-title {
+    font-size: 2.1rem;
+  }
+
+  .machine-detail-subtitle {
+    font-size: 10px;
+    margin-bottom: 20px;
+  }
+
+  .machine-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .machine-detail-visual {
+    min-height: 270px;
+  }
+
+  .machine-detail-image {
+    height: 250px;
+  }
+
+  .machine-detail-description {
+    font-size: 14px;
+  }
+
+  .machine-detail-spec {
+    padding: 15px 0;
+  }
+
+  .machine-detail-spec p {
+    font-size: 14px;
+  }
+
+  .machine-detail-operation {
+    padding: 24px 20px;
+    margin-top: 20px;
+  }
+
+  .machine-detail-operation > p:last-child {
+    font-size: 14px;
+  }
+
+  .machine-detail-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .machine-detail-cta .govend-cta-primary {
+    width: 100%;
+  }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .machine-detail-image,
+  .machine-detail-shadow {
+    animation: none;
+  }
+
+}
