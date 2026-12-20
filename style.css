@@ -2243,3 +2243,273 @@ footer p {
   }
 
 }
+/* ========================================
+   GOVEND - PREMIUM CONTACT FOOTER
+======================================== */
+
+footer.govend-footer {
+  display: block;
+  background: #0b0b0b;
+  color: #ffffff;
+  padding: 75px 6vw 25px;
+  text-align: left;
+  border-top: 1px solid #262626;
+}
+
+/* MAIN FOOTER GRID */
+
+.govend-footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.8fr;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 55px;
+}
+
+/* GOVEND BRAND */
+
+.govend-footer-brand img {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 25px;
+}
+
+.govend-footer .govend-footer-brand-description {
+  color: #b0b0b0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
+.govend-footer .govend-footer-brand-tagline {
+  font-family: "Courier New", monospace;
+  color: #888888;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  margin-top: 22px;
+}
+
+/* CONTACT AND NAVIGATION COLUMNS */
+
+.govend-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.govend-footer-column h3 {
+  color: #39e600;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin: 0 0 25px;
+}
+
+.govend-footer-label {
+  display: block;
+  color: #888888;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.govend-footer-column p,
+.govend-footer-column a {
+  color: #e0e0e0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.govend-footer-column > p,
+.govend-footer-column > a {
+  margin: 0 0 22px;
+}
+
+.govend-footer-column a {
+  transition: color 0.2s ease;
+}
+
+.govend-footer-column a:hover {
+  color: #39e600;
+}
+
+/* QUICK LINKS */
+
+.govend-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+/* PARTNERSHIP CALL TO ACTION */
+
+.govend-footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 45px 0;
+  border-top: 1px solid #303030;
+  border-bottom: 1px solid #303030;
+}
+
+.govend-footer-cta h2 {
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  margin: 0 0 12px;
+}
+
+.govend-footer-cta h2 span {
+  color: #39e600;
+}
+
+.govend-footer-cta p {
+  color: #aaaaaa;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.govend-footer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 30px;
+  border: 1px solid #39e600;
+  border-radius: 50px;
+  color: #39e600;
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.govend-footer-button:hover {
+  background: #39e600;
+  color: #111111;
+}
+
+.govend-footer a:focus-visible {
+  outline: 2px solid #39e600;
+  outline-offset: 5px;
+}
+
+/* COPYRIGHT AND BOTTOM BAR */
+
+.govend-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 25px;
+}
+
+.govend-footer .govend-footer-bottom p {
+  color: #888888;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* TABLET LAYOUT */
+
+@media (max-width: 1000px) {
+
+  .govend-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .govend-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+
+  footer.govend-footer {
+    padding: 50px 24px 25px;
+    text-align: left;
+  }
+
+  .govend-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 20px;
+    padding-bottom: 30px;
+  }
+
+  .govend-footer-brand img {
+    width: 150px;
+  }
+
+  .govend-footer-column h3 {
+    font-size: 11px;
+    margin-bottom: 20px;
+  }
+
+  .govend-footer-column p,
+  .govend-footer-column a {
+    font-size: 13px;
+  }
+
+  .govend-footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 35px 0;
+    gap: 22px;
+  }
+
+  .govend-footer-cta h2 {
+    font-size: 2.4rem;
+  }
+
+  .govend-footer-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .govend-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .govend-footer-main {
+    grid-template-columns: 1fr;
+  }
+
+}
