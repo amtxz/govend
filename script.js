@@ -722,3 +722,123 @@ if (govendSuccessPopup) {
   });
 
 }
+/* ========================================
+   GOVEND - MOBILE NAVIGATION MENU
+======================================== */
+
+const govendMenuToggle =
+  document.getElementById("govendMenuToggle");
+
+const govendMobileMenu =
+  document.getElementById("govendMobileMenu");
+
+if (govendMenuToggle && govendMobileMenu) {
+
+  const mobileBreakpoint =
+    window.matchMedia("(max-width: 1000px)");
+
+  function setGovendMenu(isOpen) {
+
+    govendMobileMenu.hidden = !isOpen;
+
+    govendMenuToggle.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+
+    govendMenuToggle.setAttribute(
+      "aria-label",
+      isOpen
+        ? "Close navigation menu"
+        : "Open navigation menu"
+    );
+
+  }
+
+  function updateGovendNavigation() {
+
+    govendMenuToggle.hidden =
+      !mobileBreakpoint.matches;
+
+    setGovendMenu(false);
+
+  }
+
+  /* OPEN AND CLOSE MENU */
+
+  govendMenuToggle.addEventListener("click", () => {
+
+    const isOpen =
+      govendMenuToggle.getAttribute("aria-expanded")
+      === "true";
+
+    setGovendMenu(!isOpen);
+
+  });
+
+  /* CLOSE WHEN A NAVIGATION LINK IS CLICKED */
+
+  govendMobileMenu.querySelectorAll("a").forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+      setGovendMenu(false);
+
+    });
+
+  });
+
+  /* CLOSE WHEN GET GOVEND IS CLICKED */
+
+  document.querySelectorAll(".navbar .nav-cta")
+    .forEach((link) => {
+
+      link.addEventListener("click", () => {
+
+        setGovendMenu(false);
+
+      });
+
+    });
+
+  /* CLOSE WHEN CLICKING OUTSIDE */
+
+  document.addEventListener("click", (event) => {
+
+    if (
+      !govendMobileMenu.hidden &&
+      !event.target.closest(".navbar")
+    ) {
+
+      setGovendMenu(false);
+
+    }
+
+  });
+
+  /* CLOSE USING ESCAPE KEY */
+
+  document.addEventListener("keydown", (event) => {
+
+    if (
+      event.key === "Escape" &&
+      !govendMobileMenu.hidden
+    ) {
+
+      setGovendMenu(false);
+      govendMenuToggle.focus();
+
+    }
+
+  });
+
+  /* RESPONSIVE SCREEN SIZE DETECTION */
+
+  mobileBreakpoint.addEventListener(
+    "change",
+    updateGovendNavigation
+  );
+
+  updateGovendNavigation();
+
+}
