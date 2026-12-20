@@ -490,3 +490,235 @@ document.querySelectorAll(".snack-flip").forEach((product) => {
   });
 
 });
+/* ========================================
+   GOVEND - PARTNERSHIP FORM SUBMISSION
+======================================== */
+
+const govendForm = document.querySelector(".partnership-form");
+
+const govendSuccessPopup =
+  document.getElementById("govendSuccessPopup");
+
+const govendSuccessClose =
+  document.getElementById("govendSuccessClose");
+
+const govendSuccessBack =
+  document.getElementById("govendSuccessBack");
+
+/* GENERATE CONFETTI */
+
+function launchGovendConfetti() {
+
+  const container = document.querySelector(
+    ".govend-success-confetti"
+  );
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const colors = [
+    "#39e600",
+    "#ffce19",
+    "#ffffff",
+    "#ffe675"
+  ];
+
+  for (let i = 0; i < 40; i++) {
+
+    const piece = document.createElement("span");
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 70 + Math.random() * 150;
+
+    piece.style.setProperty(
+      "--x",
+      `${Math.cos(angle) * distance}px`
+    );
+
+    piece.style.setProperty(
+      "--y",
+      `${Math.sin(angle) * distance}px`
+    );
+
+    piece.style.setProperty(
+      "--rotation",
+      `${Math.random() * 720 - 360}deg`
+    );
+
+    piece.style.setProperty(
+      "--delay",
+      `${Math.random() * 0.3}s`
+    );
+
+    piece.style.setProperty(
+      "--confetti-color",
+      colors[Math.floor(Math.random() * colors.length)]
+    );
+
+    container.appendChild(piece);
+
+  }
+
+}
+
+/* SUBMIT PARTNERSHIP FORM */
+
+if (govendForm && govendSuccessPopup &&
+    typeof govendSuccessPopup.showModal === "function") {
+
+  const submitButton = govendForm.querySelector(
+    'button[type="submit"], input[type="submit"], button:not([type])'
+  );
+
+  let isSubmitting = false;
+
+  const formStatus = document.createElement("p");
+
+  formStatus.setAttribute("role", "status");
+  formStatus.setAttribute("aria-live", "polite");
+  formStatus.style.marginTop = "15px";
+  formStatus.style.fontSize = "14px";
+
+  govendForm.appendChild(formStatus);
+
+  govendForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    isSubmitting = true;
+
+    const originalText = submitButton
+      ? submitButton.innerHTML
+      : "";
+
+    const originalValue = submitButton
+      ? submitButton.value
+      : "";
+
+    formStatus.textContent = "";
+
+    if (submitButton) {
+
+      submitButton.disabled = true;
+      submitButton.style.opacity = "0.6";
+
+      if (submitButton.tagName === "INPUT") {
+        submitButton.value = "SENDING...";
+      } else {
+        submitButton.textContent = "SENDING...";
+      }
+
+    }
+
+    let submissionSucceeded = false;
+
+    try {
+
+      const response = await fetch(govendForm.action, {
+
+        method: "POST",
+
+        body: new FormData(govendForm),
+
+        headers: {
+          Accept: "application/json"
+        }
+
+      });
+
+      if (response.ok) {
+
+        submissionSucceeded = true;
+
+      } else {
+
+        formStatus.style.color = "#ff3b30";
+
+        formStatus.textContent =
+          "Your inquiry could not be submitted. Please try again.";
+
+      }
+
+    } catch (error) {
+
+      formStatus.style.color = "#ff3b30";
+
+      formStatus.textContent =
+        "Unable to confirm submission. Please check your connection or contact itsgovend@gmail.com.";
+
+    } finally {
+
+      isSubmitting = false;
+
+      if (submitButton) {
+
+        submitButton.disabled = false;
+        submitButton.style.opacity = "";
+
+        if (submitButton.tagName === "INPUT") {
+          submitButton.value = originalValue;
+        } else {
+          submitButton.innerHTML = originalText;
+        }
+
+      }
+
+    }
+
+    if (submissionSucceeded) {
+
+      govendForm.reset();
+
+      formStatus.textContent = "Inquiry successfully received.";
+      formStatus.style.color = "inherit";
+
+      govendSuccessPopup.showModal();
+
+      launchGovendConfetti();
+
+    }
+
+  });
+
+}
+
+/* CLOSE CONFIRMATION POPUP */
+
+if (govendSuccessClose && govendSuccessPopup) {
+
+  govendSuccessClose.addEventListener("click", () => {
+
+    govendSuccessPopup.close();
+
+  });
+
+}
+
+if (govendSuccessBack && govendSuccessPopup) {
+
+  govendSuccessBack.addEventListener("click", () => {
+
+    govendSuccessPopup.close();
+
+  });
+
+}
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+if (govendSuccessPopup) {
+
+  govendSuccessPopup.addEventListener("click", (event) => {
+
+    if (event.target === govendSuccessPopup) {
+
+      govendSuccessPopup.close();
+
+    }
+
+  });
+
+}
