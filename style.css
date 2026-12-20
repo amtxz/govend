@@ -1938,3 +1938,308 @@ footer p {
   }
 
 }
+/* ========================================
+   GOVEND - PARTNERSHIP SUCCESS POPUP
+======================================== */
+
+.govend-success-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(480px, 92vw);
+  max-height: 90dvh;
+  background: #0b0b0b;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 24px;
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.6);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.govend-success-popup::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+}
+
+.govend-success-popup[open] {
+  animation: govendSuccessEntrance 0.5s ease both;
+}
+
+@keyframes govendSuccessEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.govend-success-card {
+  position: relative;
+  padding: 30px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CLOSE BUTTON */
+
+.govend-success-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: #999999;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.govend-success-close:hover {
+  color: #ffffff;
+}
+
+/* SMALL HEADING */
+
+.govend-success-eyebrow {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #888888;
+}
+
+/* FLOATING PRODUCT AREA */
+
+.govend-success-visual {
+  position: relative;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* YELLOW GLOW */
+
+.govend-success-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 206, 25, 0.32) 0%,
+    rgba(255, 206, 25, 0.10) 40%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+/* FLOATING CHIP BAG */
+
+.govend-success-chips {
+  position: relative;
+  width: 230px;
+  max-width: 75%;
+  height: 250px;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(
+    0 15px 15px rgba(0, 0, 0, 0.25)
+  );
+  animation: govendSuccessFloat 4s ease-in-out infinite;
+}
+
+@keyframes govendSuccessFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(5deg);
+  }
+}
+
+/* FLOATING SHADOW */
+
+.govend-success-shadow {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: 130px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(255, 206, 25, 0.22);
+  filter: blur(9px);
+  animation: govendSuccessShadow 4s ease-in-out infinite;
+}
+
+@keyframes govendSuccessShadow {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateX(-50%) scale(0.7);
+    opacity: 0.3;
+  }
+}
+
+/* SUCCESS MESSAGE */
+
+.govend-success-status {
+  color: #39e600;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+
+#govendSuccessTitle {
+  font-size: clamp(2rem, 7vw, 3.3rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+#govendSuccessTitle span {
+  color: #39e600;
+}
+
+.govend-success-description {
+  color: #bdbdbd;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 340px;
+  margin: 0 auto 24px;
+}
+
+/* BACK TO GOVEND BUTTON */
+
+.govend-success-button {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid #39e600;
+  border-radius: 50px;
+  background: transparent;
+  color: #39e600;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.govend-success-button:hover {
+  background: #39e600;
+  color: #111111;
+}
+
+.govend-success-popup button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.govend-success-tagline {
+  margin-top: 20px;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #888888;
+}
+
+/* CONFETTI ANIMATION */
+
+.govend-success-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.govend-success-confetti span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 10px;
+  background: var(--confetti-color, #ffce19);
+  border-radius: 2px;
+  opacity: 0;
+  animation: govendConfetti 1.8s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes govendConfetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+      var(--x, 100px),
+      var(--y, -100px)
+    ) rotate(var(--rotation, 360deg));
+  }
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 700px) {
+
+  .govend-success-popup {
+    width: 92vw;
+    border-radius: 18px;
+  }
+
+  .govend-success-card {
+    padding: 24px 20px;
+  }
+
+  .govend-success-visual {
+    height: 230px;
+  }
+
+  .govend-success-chips {
+    width: 190px;
+    height: 210px;
+  }
+
+  .govend-success-description {
+    font-size: 13px;
+  }
+
+  .govend-success-status {
+    font-size: 9px;
+  }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .govend-success-popup[open],
+  .govend-success-chips,
+  .govend-success-shadow {
+    animation: none;
+  }
+
+  .govend-success-confetti {
+    display: none;
+  }
+
+}
