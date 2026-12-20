@@ -372,21 +372,62 @@ if (inventoryDashboard) {
   const modalContent = document.getElementById("modalContent");
 
   const machineInfo = {
-    single: {
-      title: "Single Door Payless",
-      text: "Compact smart vending designed for modern locations with cashless payment and remote inventory visibility."
-    },
 
-    double: {
-      title: "Double Door Payless",
-      text: "Higher-capacity smart vending with more shelf space and flexible product selection."
-    },
+  single: {
+    title: "Single Door Smart Vending",
+    subtitle: "COMPACT. CASHLESS. CONVENIENT.",
+    image: "24H Smart Vending Machine.png",
 
-    generic: {
-      title: "Classic Vending",
-      text: "Traditional vending for dependable snack and beverage service."
-    }
-  };
+    text: "A compact, automated vending solution designed for smaller spaces and locations with lower foot traffic.",
+
+    products: "Drinks, snacks, sandwiches, and other grab-and-go items.",
+
+    payment: "Card payments only. No cash required.",
+
+    traffic: "Low to moderate foot traffic.",
+
+    locations: "Small offices, gyms, apartment buildings, and break rooms.",
+
+    operation: "Tap your card to unlock the door, select your desired products, and close the door when finished. The machine automatically processes your purchase."
+  },
+
+  double: {
+    title: "Double Door Smart Vending",
+    subtitle: "MORE SPACE. MORE VARIETY.",
+    image: "Fully Stocked Double-Door Cooler.png",
+
+    text: "A high-capacity automated vending solution designed for larger locations with higher foot traffic. Additional shelf space allows for greater product variety and availability.",
+
+    products: "Drinks, snacks, sandwiches, and an expanded selection of grab-and-go items.",
+
+    payment: "Card payments only. No cash required.",
+
+    traffic: "Moderate to high foot traffic.",
+
+    locations: "Large offices, warehouses, apartment communities, gyms, and commercial buildings.",
+
+    operation: "Tap your card to unlock the door, select your desired products, and close the door when finished. The machine automatically processes your purchase."
+  },
+
+  generic: {
+    title: "Classic Vending",
+    subtitle: "TRADITIONAL. RELIABLE. SIMPLE.",
+    image: "Empty Snack Vending Machine Cutout.png",
+
+    text: "A traditional vending solution for locations that prefer a familiar and straightforward purchasing experience.",
+
+    products: "Available in dedicated snack-only or beverage-only configurations.",
+
+    payment: "Accepts both cash and card payments.",
+
+    traffic: "Suitable for a variety of foot traffic levels.",
+
+    locations: "Offices, schools, warehouses, retail spaces, and break rooms.",
+
+    operation: "Select your desired product using the machine's selection controls, complete your payment, and collect your item from the dispensing area."
+  }
+
+};
 
 document.querySelectorAll(".catalog-card[data-machine]").forEach((button) => {
   button.addEventListener("click", () => {
