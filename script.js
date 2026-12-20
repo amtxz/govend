@@ -376,7 +376,7 @@ if (inventoryDashboard) {
   single: {
     title: "Single Door Smart Vending",
     subtitle: "COMPACT. CASHLESS. CONVENIENT.",
-    image: "24H Smart Vending Machine.png",
+    image: "machine-single.webp",
 
     text: "A compact, automated vending solution designed for smaller spaces and locations with lower foot traffic.",
 
@@ -394,7 +394,7 @@ if (inventoryDashboard) {
   double: {
     title: "Double Door Smart Vending",
     subtitle: "MORE SPACE. MORE VARIETY.",
-    image: "Fully Stocked Double-Door Cooler.png",
+    image: "machine-double.webp",
 
     text: "A high-capacity automated vending solution designed for larger locations with higher foot traffic. Additional shelf space allows for greater product variety and availability.",
 
@@ -412,7 +412,7 @@ if (inventoryDashboard) {
   generic: {
     title: "Classic Vending",
     subtitle: "TRADITIONAL. RELIABLE. SIMPLE.",
-    image: "Empty Snack Vending Machine Cutout.png",
+    image: "machine-classic.webp",
 
     text: "A traditional vending solution for locations that prefer a familiar and straightforward purchasing experience.",
 
