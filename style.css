@@ -3355,3 +3355,18 @@ span:last-child {
   }
 
 }
+/* GOVEND - PRIVACY POLICY LINK */
+
+.govend-footer .govend-privacy-link {
+  color: #888888;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.govend-footer .govend-privacy-link:hover {
+  color: #39e600;
+  text-decoration: underline;
+}
