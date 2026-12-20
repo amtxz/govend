@@ -12,22 +12,82 @@
 <body>
 
   <header class="navbar">
+
   <a href="#top" class="brand">
-    <img src="govend_exact_black_transparent.png" alt="GOVEND">
+    <img src="govend_exact_black_transparent.png"
+         alt="GOVEND">
   </a>
 
-    <nav class="nav-links">
-      <a href="#machines">MACHINES</a>
-      <a href="#why">WHY GOVEND</a>
-      <a href="#locations">LOCATIONS</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
+  <!-- DESKTOP NAVIGATION -->
 
-    <a href="#partnership" class="nav-cta govend-cta-primary">
-  <span class="govend-cta-text">GET GOVEND</span>
-  <span class="govend-cta-arrow" aria-hidden="true">↗</span>
-</a>
-  </header>
+  <nav class="nav-links">
+    <a href="#machines">MACHINES</a>
+    <a href="#why">WHY GOVEND</a>
+    <a href="#locations">LOCATIONS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <!-- HEADER ACTIONS -->
+
+  <div class="govend-header-actions">
+
+    <a href="#partnership"
+       class="nav-cta govend-cta-primary">
+
+      <span class="govend-cta-text">GET GOVEND</span>
+
+      <span class="govend-cta-arrow"
+            aria-hidden="true"></span>
+
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button
+      class="govend-menu-toggle"
+      id="govendMenuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="govendMobileMenu"
+      hidden
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- MOBILE NAVIGATION -->
+
+  <nav
+    class="govend-mobile-menu"
+    id="govendMobileMenu"
+    aria-label="Mobile navigation"
+    hidden
+  >
+
+    <p class="govend-menu-label">EXPLORE GOVEND</p>
+
+    <a href="#machines">MACHINES <span></span></a>
+
+    <a href="#why">WHY GOVEND <span></span></a>
+
+    <a href="#how-it-works">HOW IT WORKS <span></span></a>
+
+    <a href="#locations">LOCATIONS <span></span></a>
+
+    <a href="#snack-facts">PRODUCTS &amp; FAQ <span></span></a>
+
+    <a href="#contact">CONTACT <span></span></a>
+
+    <p class="govend-menu-footer">
+      LOS ANGELES, CALIFORNIA
+    </p>
+
+  </nav>
+
+</header>
 
   <main>
 
@@ -64,10 +124,6 @@
   </p>
 </div>
 
-<a href="#contact" class="mobile-contact-link">
-  CONTACT
-</a>
-
         <div class="machine-stage">
 
   <button class="hero-machine machine-one" data-machine="single">
@@ -92,27 +148,12 @@
   </button>
 
 </div>
-       <div class="hero-actions">
+      <div class="hero-actions govend-scroll-hint">
 
-  <a href="#partnership"
-     class="button button-dark govend-cta-primary">
+  <span>SCROLL TO EXPLORE</span>
 
-    <span class="govend-cta-text">GET GOVEND</span>
-
-    <span class="govend-cta-arrow"
-          aria-hidden="true">↗</span>
-
-  </a>
-
-  <a href="#machines"
-     class="button button-light govend-cta-secondary">
-
-    <span class="govend-cta-text">OUR MACHINES</span>
-
-    <span class="govend-cta-arrow"
-          aria-hidden="true">↗</span>
-
-  </a>
+  <div class="govend-scroll-arrow"
+       aria-hidden="true"></div>
 
 </div>
       </div>
