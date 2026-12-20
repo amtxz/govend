@@ -2669,3 +2669,54 @@ footer.govend-footer {
   }
 
 }
+/* ========================================
+   GOVEND - UNIVERSAL BUTTON ARROW ICONS
+======================================== */
+
+.govend-cta-primary .govend-cta-arrow,
+.govend-cta-secondary .govend-cta-arrow {
+  position: relative;
+  font-size: 0;
+}
+
+/* Arrow shaft */
+
+.govend-cta-arrow::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+
+/* Arrow head */
+
+.govend-cta-arrow::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  top: calc(50% - 7px);
+  left: calc(50% - 5px);
+}
+
+/* Smaller mobile arrows */
+
+@media (max-width: 700px) {
+
+  .govend-cta-arrow::before {
+    width: 15px;
+  }
+
+  .govend-cta-arrow::after {
+    width: 8px;
+    height: 8px;
+    top: calc(50% - 6px);
+    left: calc(50% - 4px);
+  }
+
+}
