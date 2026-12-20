@@ -2720,3 +2720,39 @@ footer.govend-footer {
   }
 
 }
+/* GOVEND - FINAL BUTTON REFINEMENTS */
+
+/* Footer button */
+
+.govend-footer .govend-cta-primary {
+  border: 1px solid #39e600;
+}
+
+.govend-footer .govend-cta-primary:focus-visible {
+  outline-color: #39e600;
+}
+
+/* Partnership submission button */
+
+.partnership-form .govend-cta-primary {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.partnership-form .govend-cta-primary:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 700px) {
+
+  .govend-footer .govend-cta-primary,
+  .partnership-form .govend-cta-primary {
+    width: 100%;
+    padding: 5px 5px 5px 18px;
+    font-size: 12px;
+  }
+
+}
