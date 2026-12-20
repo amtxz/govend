@@ -437,18 +437,130 @@ document.querySelectorAll(".catalog-card[data-machine]").forEach((button) => {
       if (!info || !modal || !modalContent) return;
 
       modalContent.innerHTML = `
-        <p style="font-family: Courier New, monospace; font-size: 12px; letter-spacing: 0.12em; margin-bottom: 14px;">
-          GOVEND MACHINE
-        </p>
 
-        <h2 style="font-size: clamp(2.3rem, 5vw, 4.8rem); line-height: 0.95; margin-bottom: 24px;">
-          ${info.title}
-        </h2>
+  <div class="govend-machine-details">
 
-        <p style="max-width: 620px; line-height: 1.6; color: #666;">
+    <p class="machine-detail-eyebrow">
+      GOVEND / MACHINE INFORMATION
+    </p>
+
+    <h2 class="machine-detail-title">
+      ${info.title}
+    </h2>
+
+    <p class="machine-detail-subtitle">
+      ${info.subtitle}
+    </p>
+
+    <div class="machine-detail-grid">
+
+      <div class="machine-detail-visual">
+
+        <div class="machine-detail-glow"></div>
+
+        <img
+          src="${info.image}"
+          alt="${info.title}"
+          class="machine-detail-image"
+        >
+
+        <div class="machine-detail-shadow"></div>
+
+      </div>
+
+      <div class="machine-detail-information">
+
+        <p class="machine-detail-description">
           ${info.text}
         </p>
-      `;
+
+        <div class="machine-detail-spec">
+
+          <span>01 / PRODUCT SELECTION</span>
+
+          <p>${info.products}</p>
+
+        </div>
+
+        <div class="machine-detail-spec">
+
+          <span>02 / PAYMENT OPTIONS</span>
+
+          <p>${info.payment}</p>
+
+        </div>
+
+        <div class="machine-detail-spec">
+
+          <span>03 / FOOT TRAFFIC</span>
+
+          <p>${info.traffic}</p>
+
+        </div>
+
+        <div class="machine-detail-spec">
+
+          <span>04 / IDEAL LOCATIONS</span>
+
+          <p>${info.locations}</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="machine-detail-operation">
+
+      <p class="machine-detail-eyebrow">
+        THE GOVEND EXPERIENCE
+      </p>
+
+      <h3>HOW DOES IT WORK?</h3>
+
+      <p>${info.operation}</p>
+
+    </div>
+
+    <div class="machine-detail-cta">
+
+      <div>
+
+        <h3>READY TO GET VENDING?</h3>
+
+        <p>Bring GOVEND to your location.</p>
+
+      </div>
+
+      <a href="#partnership"
+         class="button button-dark govend-cta-primary"
+         id="machineInquiryButton">
+
+        <span class="govend-cta-text">GET GOVEND</span>
+
+        <span class="govend-cta-arrow"
+              aria-hidden="true"></span>
+
+      </a>
+
+    </div>
+
+  </div>
+
+`;
+
+const machineInquiryButton =
+  modalContent.querySelector("#machineInquiryButton");
+
+if (machineInquiryButton) {
+
+  machineInquiryButton.addEventListener("click", () => {
+
+    modal.classList.remove("is-open");
+
+  });
+
+}
 
       modal.classList.add("is-open");
     });
