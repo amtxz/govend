@@ -45,7 +45,66 @@
 
   <meta name="twitter:card" content="summary" />
 
-  <link rel="stylesheet" href="style.css" />
+ <!-- GOVEND - BUSINESS STRUCTURED DATA -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://trygovend.com/#organization",
+  "name": "GOVEND",
+  "url": "https://trygovend.com/",
+  "logo": "https://trygovend.com/govend_exact_black_transparent.png",
+  "email": "itsgovend@gmail.com",
+  "description": "GOVEND provides fully managed smart and traditional vending machine services for businesses throughout Los Angeles, California.",
+  "areaServed": {
+    "@type": "City",
+    "name": "Los Angeles",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "California"
+    }
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "itsgovend@gmail.com",
+    "contactType": "customer service",
+    "availableLanguage": "English"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "GOVEND Vending Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Single Door Smart Vending",
+          "description": "Compact cashless vending machines for smaller locations."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Double Door Smart Vending",
+          "description": "High-capacity cashless vending machines for busy locations."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Classic Vending",
+          "description": "Traditional snack or beverage vending machines accepting cash and card payments."
+        }
+      }
+    ]
+  }
+}
+</script>
+
+<link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
