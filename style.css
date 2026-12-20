@@ -3036,3 +3036,27 @@ span:last-child {
   }
 
 }
+/* GOVEND - MOBILE MENU VISIBILITY FIX */
+
+@media (max-width: 1000px) {
+
+  .navbar .govend-menu-toggle:not([hidden]) {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    position: relative;
+    width: 36px;
+    height: 40px;
+    z-index: 100;
+  }
+
+  .navbar .govend-menu-toggle span {
+    display: block;
+    position: absolute;
+    background: #111111;
+    height: 2px;
+    visibility: visible;
+    opacity: 1;
+  }
+
+}
