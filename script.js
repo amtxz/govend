@@ -375,7 +375,7 @@ if (inventoryDashboard) {
 
   single: {
     title: "Single Door Smart Vending",
-    subtitle: "COMPACT. CASHLESS. CONVENIENT.",
+    subtitle: "Smart convenience. Compact design.",
     image: "machine-single.webp",
 
     text: "A compact, automated vending solution designed for smaller spaces and locations with lower foot traffic.",
@@ -393,7 +393,7 @@ if (inventoryDashboard) {
 
   double: {
     title: "Double Door Smart Vending",
-    subtitle: "MORE SPACE. MORE VARIETY.",
+    subtitle: "More room for everyday favorites.",
     image: "machine-double.webp",
 
     text: "A high-capacity automated vending solution designed for larger locations with higher foot traffic. Additional shelf space allows for greater product variety and availability.",
@@ -411,7 +411,7 @@ if (inventoryDashboard) {
 
   generic: {
     title: "Classic Vending",
-    subtitle: "TRADITIONAL. RELIABLE. SIMPLE.",
+    subtitle: "Everyday convenience, made simple.",
     image: "machine-classic.webp",
 
 gallery: [
@@ -449,7 +449,7 @@ document.querySelectorAll(".catalog-card[data-machine]").forEach((button) => {
   <div class="govend-machine-details">
 
     <p class="machine-detail-eyebrow">
-      GOVEND / MACHINE INFORMATION
+      GOVEND / MACHINE COLLECTION
     </p>
 
     <h2 class="machine-detail-title">
@@ -498,8 +498,8 @@ ${info.gallery ? `
   <div class="machine-gallery-thumbnails">
 
     <p class="gallery-label">
-      EXPLORE OUR MODELS
-    </p>
+EXPLORE THE COLLECTION
+</p>
 
     <div class="gallery-thumbnail-track">
 
@@ -525,58 +525,66 @@ ${info.gallery ? `
   </div>
 ` : ""}
 
+
 <div class="machine-detail-information">
-        <p class="machine-detail-description">
-          ${info.text}
-        </p>
 
-        <div class="machine-detail-spec">
+  <div class="machine-detail-spec">
+    <span>PAYMENTS</span>
+    <p>${key === "generic" ? "Cash & card" : "Cashless"}</p>
+  </div>
 
-          <span>01 / PRODUCT SELECTION</span>
+  <div class="machine-detail-spec">
+    <span>SELECTION</span>
+    <p>${key === "generic" ? "Snacks & drinks" : "Food, snacks & drinks"}</p>
+  </div>
 
-          <p>${info.products}</p>
+  <div class="machine-detail-spec">
+    <span>CAPACITY</span>
+    <p>${key === "single" ? "Compact" : key === "double" ? "High capacity" : "Multiple options"}</p>
+  </div>
 
-        </div>
+  <div class="machine-detail-spec">
+    <span>SERVICE</span>
+    <p>Fully managed</p>
+  </div>
 
-        <div class="machine-detail-spec">
+</div>
 
-          <span>02 / PAYMENT OPTIONS</span>
 
-          <p>${info.payment}</p>
+${key !== "generic" ? `
 
-        </div>
+  <div class="machine-detail-operation">
 
-        <div class="machine-detail-spec">
+    <p class="machine-detail-eyebrow">
+      THE SMART EXPERIENCE
+    </p>
 
-          <span>03 / FOOT TRAFFIC</span>
+    <div class="govend-purchase-steps">
 
-          <p>${info.traffic}</p>
+      <div>
+        <span>01</span>
+        <h3>Tap.</h3>
+        <p>Unlock the door</p>
+      </div>
 
-        </div>
+      <div>
+        <span>02</span>
+        <h3>Grab.</h3>
+        <p>Choose your items</p>
+      </div>
 
-        <div class="machine-detail-spec">
-
-          <span>04 / IDEAL LOCATIONS</span>
-
-          <p>${info.locations}</p>
-
-        </div>
-
+      <div>
+        <span>03</span>
+        <h3>Go.</h3>
+        <p>Close the door</p>
       </div>
 
     </div>
 
-    <div class="machine-detail-operation">
+  </div>
 
-      <p class="machine-detail-eyebrow">
-        THE GOVEND EXPERIENCE
-      </p>
+` : ""}
 
-      <h3>HOW DOES IT WORK?</h3>
-
-      <p>${info.operation}</p>
-
-    </div>
 
     <div class="machine-detail-cta">
 
