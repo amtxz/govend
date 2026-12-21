@@ -1151,32 +1151,3 @@ if (govendMenuToggle && govendMobileMenu) {
   updateGovendNavigation();
 
 }
-/* GOVEND - MACHINE SPECIFICATION ICONS */
-
-.machine-spec-icon {
-  display: block;
-  width: 30px;
-  height: 30px;
-  color: #ffffff;
-  margin-bottom: 16px;
-}
-
-.machine-detail-spec {
-  padding: 20px 0;
-}
-
-.machine-detail-spec span {
-  margin-bottom: 8px;
-}
-
-@media (max-width: 700px) {
-  .machine-spec-icon {
-    width: 26px;
-    height: 26px;
-    margin-bottom: 12px;
-  }
-
-  .machine-detail-spec {
-    padding: 16px 0;
-  }
-}
