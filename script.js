@@ -529,23 +529,43 @@ EXPLORE THE COLLECTION
 <div class="machine-detail-information">
 
   <div class="machine-detail-spec">
-    <span>PAYMENTS</span>
+    <svg class="machine-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="2" y="5" width="20" height="14" rx="3"/>
+  <path d="M2 10h20"/>
+  <path d="M6 15h4"/>
+</svg>
+<span>PAYMENTS</span>
     <p>${key === "generic" ? "Cash & card" : "Cashless"}</p>
   </div>
 
   <div class="machine-detail-spec">
-    <span>SELECTION</span>
-    <p>${key === "generic" ? "Snacks & drinks" : "Food, snacks & drinks"}</p>
+<svg class="machine-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 2 3 7v10l9 5 9-5V7L12 2Z"/>
+  <path d="m3 7 9 5 9-5"/>
+  <path d="M12 12v10"/>
+  <path d="m7.5 4.5 9 5"/>
+</svg>
+<span>SELECTION</span>   
+<p>${key === "generic" ? "Snacks & drinks" : "Food, snacks & drinks"}</p>
   </div>
 
   <div class="machine-detail-spec">
-    <span>CAPACITY</span>
-    <p>${key === "single" ? "Compact" : key === "double" ? "High capacity" : "Multiple options"}</p>
+<svg class="machine-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M8 3H3v5"/>
+  <path d="M16 3h5v5"/>
+  <path d="M3 16v5h5"/>
+  <path d="M21 16v5h-5"/>
+</svg>
+<span>CAPACITY</span>  
+<p>${key === "single" ? "Compact" : key === "double" ? "High capacity" : "Multiple options"}</p>
   </div>
 
     <div class="machine-detail-spec">
-    <span>SERVICE</span>
-    <p>Fully managed</p>
+<svg class="machine-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/>
+</svg>
+<span>SERVICE</span>   
+<p>Fully managed</p>
   </div>
 
 </div>
@@ -1130,4 +1150,33 @@ if (govendMenuToggle && govendMobileMenu) {
 
   updateGovendNavigation();
 
+}
+/* GOVEND - MACHINE SPECIFICATION ICONS */
+
+.machine-spec-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.machine-detail-spec {
+  padding: 20px 0;
+}
+
+.machine-detail-spec span {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .machine-spec-icon {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 12px;
+  }
+
+  .machine-detail-spec {
+    padding: 16px 0;
+  }
 }
