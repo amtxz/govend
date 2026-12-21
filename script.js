@@ -414,6 +414,14 @@ if (inventoryDashboard) {
     subtitle: "TRADITIONAL. RELIABLE. SIMPLE.",
     image: "machine-classic.webp",
 
+gallery: [
+  "machine-classic.webp",
+  "classic-combo-01.webp",
+  "classic-combo-02.webp",
+  "classic-beverage-01.webp",
+  "classic-beverage-02.webp"
+],
+
     text: "A traditional vending solution for locations that prefer a familiar and straightforward purchasing experience.",
 
     products: "Available in dedicated snack-only or beverage-only configurations.",
@@ -466,10 +474,58 @@ document.querySelectorAll(".catalog-card[data-machine]").forEach((button) => {
 
         <div class="machine-detail-shadow"></div>
 
+${info.gallery ? `
+  <button class="gallery-arrow gallery-prev"
+          type="button"
+          aria-label="Previous machine">
+    &#10094;
+  </button>
+
+  <button class="gallery-arrow gallery-next"
+          type="button"
+          aria-label="Next machine">
+    &#10095;
+  </button>
+
+  <span class="gallery-counter">
+    1 / ${info.gallery.length}
+  </span>
+` : ""}
+
       </div>
 
-      <div class="machine-detail-information">
+${info.gallery ? `
+  <div class="machine-gallery-thumbnails">
 
+    <p class="gallery-label">
+      EXPLORE OUR MODELS
+    </p>
+
+    <div class="gallery-thumbnail-track">
+
+      ${info.gallery.map((image, index) => `
+        <button
+          type="button"
+          class="gallery-thumbnail ${index === 0 ? "is-active" : ""}"
+          data-gallery-index="${index}"
+          aria-label="View machine ${index + 1}"
+          aria-pressed="${index === 0}"
+        >
+          <img
+            src="${image}"
+            alt="Classic vending model ${index + 1}"
+            loading="lazy"
+            decoding="async"
+          >
+        </button>
+      `).join("")}
+
+    </div>
+
+  </div>
+` : ""}
+
+<div class="machine-detail-information">
         <p class="machine-detail-description">
           ${info.text}
         </p>
@@ -548,6 +604,77 @@ document.querySelectorAll(".catalog-card[data-machine]").forEach((button) => {
   </div>
 
 `;
+
+/* GOVEND MACHINE PHOTO GALLERY */
+
+if (info.gallery && info.gallery.length > 1) {
+
+  let galleryIndex = 0;
+
+  const galleryImage = modalContent.querySelector(
+    ".machine-detail-image"
+  );
+
+  const galleryCounter = modalContent.querySelector(
+    ".gallery-counter"
+  );
+
+  const thumbnails = modalContent.querySelectorAll(
+    ".gallery-thumbnail"
+  );
+
+  function updateGallery(index) {
+
+    galleryIndex =
+      (index + info.gallery.length) % info.gallery.length;
+
+    galleryImage.src = info.gallery[galleryIndex];
+
+    galleryImage.alt =
+      `${info.title} - Model ${galleryIndex + 1}`;
+
+    galleryCounter.textContent =
+      `${galleryIndex + 1} / ${info.gallery.length}`;
+
+    thumbnails.forEach((thumbnail, i) => {
+
+      thumbnail.classList.toggle(
+        "is-active",
+        i === galleryIndex
+      );
+
+      thumbnail.setAttribute(
+        "aria-pressed",
+        String(i === galleryIndex)
+      );
+
+    });
+
+  }
+
+  modalContent.querySelector(".gallery-prev")
+    .addEventListener("click", () => {
+      updateGallery(galleryIndex - 1);
+    });
+
+  modalContent.querySelector(".gallery-next")
+    .addEventListener("click", () => {
+      updateGallery(galleryIndex + 1);
+    });
+
+  thumbnails.forEach((thumbnail) => {
+
+    thumbnail.addEventListener("click", () => {
+
+      updateGallery(
+        Number(thumbnail.dataset.galleryIndex)
+      );
+
+    });
+
+  });
+
+}
 
 const machineInquiryButton =
   modalContent.querySelector("#machineInquiryButton");
