@@ -513,7 +513,7 @@ EXPLORE THE COLLECTION
         >
           <img
             src="${image}"
-            alt="Classic vending model ${index + 1}"
+            alt="${info.title} - Model ${index + 1}"
             loading="lazy"
             decoding="async"
           >
@@ -543,13 +543,14 @@ EXPLORE THE COLLECTION
     <p>${key === "single" ? "Compact" : key === "double" ? "High capacity" : "Multiple options"}</p>
   </div>
 
-  <div class="machine-detail-spec">
+    <div class="machine-detail-spec">
     <span>SERVICE</span>
     <p>Fully managed</p>
   </div>
 
 </div>
 
+</div>
 
 ${key !== "generic" ? `
 
