@@ -3916,3 +3916,32 @@ span:last-child {
     max-height: 24px !important;
   }
 }
+/* GOVEND - SUBTLE NAVIGATION ARROW ANIMATION */
+
+.navbar .nav-cta {
+  animation: none;
+}
+
+.navbar .nav-cta .govend-cta-arrow::before {
+  animation: govendArrowNudge 3s ease-in-out infinite;
+}
+
+@keyframes govendArrowNudge {
+  0%, 65%, 100% {
+    translate: 0 0;
+  }
+
+  78% {
+    translate: 3px -3px;
+  }
+}
+
+.navbar .nav-cta:hover .govend-cta-arrow::before {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-cta .govend-cta-arrow::before {
+    animation: none;
+  }
+}
