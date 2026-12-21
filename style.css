@@ -3888,3 +3888,31 @@ span:last-child {
   }
 
 }
+/* GOVEND - MINI ICON SIZE FIX */
+
+.machine-detail-spec svg.machine-spec-icon {
+  display: block;
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.machine-detail-information {
+  gap: 18px 24px;
+}
+
+.machine-detail-spec {
+  padding: 18px 0;
+}
+
+@media (max-width: 700px) {
+  .machine-detail-spec svg.machine-spec-icon {
+    width: 24px !important;
+    height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+  }
+}
