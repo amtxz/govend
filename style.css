@@ -3580,3 +3580,311 @@ span:last-child {
   }
 
 }
+
+/* ========================================
+   GOVEND - PREMIUM BLACK MACHINE SHOWCASE
+======================================== */
+
+/* MATTE BLACK POPUP */
+
+.machine-modal .machine-modal-panel {
+  background: #111111;
+  border: 1px solid #333333;
+  box-shadow: 0 25px 100px rgba(0,0,0,0.5);
+  min-height: 0;
+}
+
+.govend-machine-details {
+  color: #ffffff;
+}
+
+/* CLOSE BUTTON */
+
+.machine-modal .modal-close {
+  position: sticky;
+  top: 0;
+  display: block;
+  margin-left: auto;
+  margin-bottom: -20px;
+  width: 36px;
+  height: 36px;
+  background: #242424;
+  color: #ffffff;
+  border: 1px solid #444444;
+  border-radius: 50%;
+  font-size: 25px;
+  z-index: 30;
+  cursor: pointer;
+}
+
+.machine-modal .modal-close:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+/* MINIMAL TYPOGRAPHY */
+
+.machine-detail-eyebrow {
+  color: #aaaaaa;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.machine-detail-title {
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  margin-bottom: 12px;
+}
+
+.machine-detail-subtitle {
+  color: #b5b5b5;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-bottom: 24px;
+}
+
+/* NEUTRAL MACHINE SPOTLIGHT */
+
+.machine-detail-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,255,255,0.16) 0%,
+    rgba(255,255,255,0.05) 45%,
+    transparent 72%
+  );
+}
+
+.machine-detail-shadow {
+  background: rgba(0,0,0,0.65);
+}
+
+/* GALLERY ARROWS */
+
+.gallery-arrow {
+  background: #222222;
+  color: #ffffff;
+  border: 1px solid #444444;
+}
+
+.gallery-arrow:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+.gallery-counter {
+  background: #242424;
+  color: #cccccc;
+  border: 1px solid #444444;
+}
+
+/* GALLERY THUMBNAILS */
+
+.gallery-label {
+  color: #aaaaaa;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.gallery-thumbnail {
+  background: #242424;
+  border: 1px solid #393939;
+  border-radius: 8px;
+}
+
+.gallery-thumbnail:hover {
+  border-color: #999999;
+  background: #303030;
+}
+
+.gallery-thumbnail.is-active {
+  border: 2px solid #ffffff;
+  background: #333333;
+}
+
+/* MINIMAL 2 X 2 SPECIFICATION GRID */
+
+.machine-detail-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  align-self: center;
+}
+
+.machine-detail-spec {
+  padding: 18px 0;
+  border-top: 1px solid #383838;
+}
+
+.machine-detail-spec span {
+  color: #aaaaaa;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+}
+
+.machine-detail-spec p {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* SMART VENDING - TAP, GRAB, GO */
+
+.machine-detail-operation {
+  background: #191919;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 30px;
+}
+
+.machine-detail-operation
+.machine-detail-eyebrow {
+  color: #aaaaaa;
+  margin-bottom: 24px;
+}
+
+.govend-purchase-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.govend-purchase-steps > div {
+  min-width: 0;
+}
+
+.govend-purchase-steps span {
+  display: block;
+  color: #aaaaaa;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.govend-purchase-steps h3 {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  font-style: normal;
+  margin-bottom: 8px;
+}
+
+.govend-purchase-steps p {
+  color: #b5b5b5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* MINIMAL CALL TO ACTION */
+
+.machine-detail-cta {
+  border-top: 1px solid #383838;
+  margin-top: 26px;
+  padding-top: 24px;
+}
+
+.machine-detail-cta > div {
+  display: none;
+}
+
+.machine-detail-cta .govend-cta-primary.button {
+  width: 100%;
+  max-width: none;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #ffffff;
+}
+
+.machine-detail-cta .govend-cta-primary
+.govend-cta-arrow {
+  background: #111111;
+  color: #ffffff;
+}
+
+.machine-detail-cta .govend-cta-primary:hover {
+  background: #dddddd;
+  color: #111111;
+}
+
+.machine-detail-cta .govend-cta-primary:hover
+.govend-cta-arrow {
+  background: #333333;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.machine-modal button:focus-visible,
+.machine-modal a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 700px) {
+
+  .machine-modal {
+    padding: 12px;
+  }
+
+  .machine-modal .machine-modal-panel {
+    width: 100%;
+    max-height: 88dvh;
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+
+  .machine-detail-title {
+    font-size: 2rem;
+  }
+
+  .machine-detail-subtitle {
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+
+  .machine-detail-information {
+    gap: 12px 18px;
+  }
+
+  .machine-detail-spec {
+    padding: 14px 0;
+  }
+
+  .machine-detail-spec span {
+    font-size: 9px;
+    margin-bottom: 7px;
+  }
+
+  .machine-detail-spec p {
+    font-size: 15px;
+  }
+
+  .machine-detail-operation {
+    padding: 20px 15px;
+    margin-top: 20px;
+  }
+
+  .govend-purchase-steps {
+    gap: 12px;
+  }
+
+  .govend-purchase-steps h3 {
+    font-size: 23px;
+  }
+
+  .govend-purchase-steps p {
+    font-size: 11px;
+  }
+
+  .machine-detail-cta {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+}
